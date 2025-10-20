@@ -77,9 +77,9 @@ IF(
 )
 ```
 
-- 🔍 **Multi-Criteria Filtering:** Checks job title, country, schedule type, and excludes blank salaries.
-- 📊 **Array Formula:** Utilizes `MEDIAN()` function with nested `IF()` statement to analyze an array.
-- 🎯 **Tailored Insights:** Provides specific salary information for job titles, regions, and schedule types.
+- 🔍 **Multi-Criteria Filtering:** Filters by job title, country, and job type
+- 📊 **Array Formula:** Uses `MEDIAN()` and `IF()` to compute filtered results
+- 🎯 **Tailored Insights:** Returns median salary for selected role, location, and schedule type
 - **🔢 Formula Purpose:** This formula populates the table below, returning the median salary based on job title, country, and type specified.
 
 🍽️ Background Table
@@ -96,8 +96,8 @@ IF(
 =FILTER(J2#,(NOT(ISNUMBER(SEARCH("and",J2#))+ISNUMBER(SEARCH(",",J2#))))*(J2#<>0))
 ```
 
-- 🔍 **Unique List Generation:** This Excel formula below employs the `FILTER()` function to exclude entries containing "and" or commas, and omit zero values.
-- **🔢 Formula Purpose:** This formula populates the table below, which gives us a list of unique job schedule types.
+- 🔍 **Unique List Generation:** Filters out entries with “and” or commas, and omits zero values.
+- **🔢 Formula Purpose:** Generates a clean list of job schedule categories.
 
 🍽️ Background Table
 
@@ -107,17 +107,20 @@ IF(
 
 <img src="/EDA_Images/1_Salary_Dashboard_Type.png" width="350" height="500" alt="Salary Dashboard Type">
 
-### ❎ Data Validation
+### ❎ Data Validation Setup
 
-#### 🔍 Filtered List
+#### Interactive Filters
 
-- 🔒 **Enhanced Data Validation:** Implementing the filtered list as a data validation rule under the `Job Title`, `Country`, and `Type` option in the Data tab ensures:
-    - 🎯 User input is restricted to predefined, validated schedule types
-    - 🚫 Incorrect or inconsistent entries are prevented
-    - 👥 Overall usability of the dashboard is enhanced
+- 🔒 **Data Validation Applied To:** Job Title, Country, and Type selectors
+
+- ✅ **Purpose:**
+
+    - Restrict user input to valid options
+    - Prevent incorrect data entry
+    - Enhance overall dashboard usability
 
 <img src="/EDA_Images/1_Salary_Dashboard_Data_Validation.gif" width="425" height="400" alt="Salary Dashboard Data Validation">
 
 ## Conclusion
 
-I created this dashboard to showcase insights into salary trends across various data-related job titles. Utilizing data from my Excel course, this dashboard allows users to make informed decisions about their career paths. Exploring the functionalities to understand how location and job type influence salaries. 
+This Excel dashboard offers a clear, data-driven view of salary patterns in the data industry. It helps job seekers identify fair pay ranges, explore how location influences compensation, and understand the relationship between role type and pay scale. Through structured use of Excel’s charts, formulas, and validation tools, the dashboard transforms raw data into meaningful career insights.
